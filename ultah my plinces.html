@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise Ulang Tahun Plinces🤍</title>
+    <style>
+        body { 
+            font-family: 'Arial', sans-serif; 
+            background: linear-gradient(45deg, #ff6b9d, #c44569, #f8b500); 
+            color: white; 
+            text-align: center; 
+            margin: 0; 
+            padding: 20px; 
+            height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            animation: pulse 2s infinite; 
+        }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.8; } 100% { opacity: 1; } }
+        .hearts { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+        .heart { position: absolute; color: #ff69b4; font-size: 20px; animation: float 6s infinite linear; }
+        @keyframes float { 0% { transform: translateY(100vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(-100px) rotate(360deg); opacity: 0; } }
+        #login { background: rgba(255,255,255,0.2); padding: 40px; border-radius: 20px; backdrop-filter: blur(10px); }
+        input { padding: 15px; border: none; border-radius: 10px; font-size: 16px; width: 200px; margin: 10px; }
+        button { padding: 15px 30px; background: #ff6b9d; color: white; border: none; border-radius: 10px; font-size: 18px; cursor: pointer; }
+        #content { display: none; }
+        #foto { width: 300px; height: 300px; border-radius: 50%; object-fit: cover; border: 5px solid white; box-shadow: 0 10px 30px rgba(0,0,0,0.3); margin: 20px 0; }
+        h1 { font-size: 3em; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        p { font-size: 1.5em; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <div id="login">
+        <h1>🔒 Surprise Khusus!</h1>
+        <p>Masukin password rahasia kita yuk 💋</p>
+        <input type="password" id="password" placeholder="Password pacarku...">
+        <br>
+        <button onclick="checkPassword()">Buka Surprise 🎁</button>
+    </div>
+
+    <div id="content">
+        <audio autoplay loop>
+            <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/mpeg"> <!-- Ganti dengan lagu: https://open.spotify.com/track/2VxeLyX666F8uXCJ0dZF8B?si=... atau upload MP3 -->
+            <!-- Untuk lagu Ed Sheeran Perfect: Upload ke server atau pakai embed Spotify di bawah -->
+        </audio>
+        <iframe src="https://open.spotify.com/embed/track/2VxeLyX666F8uXCJ0dZF8B?utm_source=generator" width="300" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" style="margin:20px 0;"></iframe>
+        
+        <img 
+        src="gambar.jpg" alt="foto eror" width="200" height= "200" object-fit>
+        <style>
+          img{ border-radius: 50%;
+        </style>
+        
+        <h1>My Plinces🤍</h1></h1>
+        <p><i>selamatt ulangg tahunn yaa cantikk makasihh yaa udahh mauu nemeninn akuu sampee saatt inii makasihh bangett yaa cintaa maapinn yaaa kalau akuu belum bisaa ngasihh bucket coklat dll di hari ulangg tahunn kamuu semogaa kamuu di panjangnkan umurnyaa.. aminn, di lancarkann umurnyaa.. aaminn,lopyuu poleperr cantikk🤍💐💐</p>
+        <p><strong>From: Rifad Kharul R</strong></p></i>
+    </div>
+
+    <script>
+        function checkPassword() {
+            const pw = document.getElementById('password').value;
+            if (pw === '1626') { // GANTI PASSWORD INI!
+                document.getElementById('login').style.display = 'none';
+                document.getElementById('content').style.display = 'block';
+                createHearts();
+            } else {
+                alert('Password salah, coba lagi ya sayang! 💕');
+            }
+        }
+
+        function createHearts() {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '💖';
+                    heart.className = 'heart';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                    document.getElementById('hearts').appendChild(heart);
+                    setTimeout(() => heart.remove(), 6000);
+                }, i * 100);
+            }
+        }
+
+        // Enter key support
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') checkPassword();
+        });
+    </script>
+</body>
+</html>
